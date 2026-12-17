@@ -1,0 +1,196 @@
+---
+const domainName = "blog.matteden.nz";
+const launchWindow = "Coming Soon";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{domainName} — Under Construction</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0f19;
+        --grid: rgba(56, 189, 248, 0.03);
+        --card: #131b2e;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #f59e0b; /* Construction amber/orange */
+        --accent-glow: rgba(245, 158, 11, 0.15);
+        --accent-light: #fef3c7;
+        --border: rgba(245, 158, 11, 0.15);
+        --domain-bg: #1e293b;
+        --domain-border: rgba(148, 163, 184, 0.15);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background:
+          radial-gradient(circle at 50% 25%, #1e1b4b 0%, var(--bg) 60%),
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          24px 24px,
+          24px 24px;
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      /* Shared construction stripe bar */
+      .construction-stripe {
+        --stripe-angle: -45deg;
+        --stripe-size: 12px;
+        position: fixed; /* stays anchored even if content scrolls on small screens */
+        left: 0;
+        right: 0;
+        height: 6px;
+        z-index: 10;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          var(--stripe-angle),
+          #f59e0b,
+          #f59e0b var(--stripe-size),
+          #1e1b4b var(--stripe-size),
+          #1e1b4b calc(var(--stripe-size) * 2)
+        );
+      }
+
+      .construction-stripe--top {
+        top: 0;
+      }
+
+      .construction-stripe--bottom {
+        bottom: 0;
+        --stripe-angle: 45deg; /* opposite slant for a balanced frame */
+      }
+
+      main {
+        position: relative;
+        width: 100%;
+        max-width: 30rem;
+        padding: 2.5rem 2rem;
+        border-radius: 1.25rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow:
+          0 20px 40px -15px rgba(0, 0, 0, 0.5),
+          0 0 24px rgba(245, 158, 11, 0.05);
+        text-align: center;
+      }
+
+      .badge {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #fbbf24;
+        background: rgba(245, 158, 11, 0.1);
+        border: 1px solid rgba(245, 158, 11, 0.25);
+        margin-bottom: 1.5rem;
+      }
+
+      .badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--accent);
+        box-shadow: 0 0 8px var(--accent);
+        animation: blink 2s infinite;
+      }
+
+      h1 {
+        margin: 0 0 1.25rem 0;
+        font-size: clamp(1.65rem, 4.5vw, 2.15rem);
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+
+      /* Formatted domain styling */
+      .domain-chip {
+        display: inline-flex;
+        align-items: center;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: clamp(1.15rem, 3.2vw, 1.45rem);
+        font-weight: 700;
+        color: #ffffff;
+        background: linear-gradient(135deg, #1e293b 0%, #111827 100%);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        border-radius: 0.75rem;
+        padding: 0.35rem 0.85rem;
+        margin: 0.25rem 0;
+        box-shadow:
+          0 4px 12px rgba(0, 0, 0, 0.25),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        letter-spacing: -0.01em;
+        position: relative;
+        white-space: nowrap;
+      }
+
+      .domain-chip::before {
+        content: "•";
+        color: var(--accent);
+        margin-right: 0.5rem;
+        font-size: 1.1rem;
+        animation: blink 1.5s infinite;
+      }
+
+      p {
+        margin: 0 0 2rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="construction-stripe construction-stripe--top"></div>
+
+    <main>
+      <div>
+        <span class="badge">
+          <span class="badge-dot"></span>
+          {launchWindow}
+        </span>
+      </div>
+
+      <h1>
+        <span class="domain-chip">{domainName}</span><br />
+        is under construction
+      </h1>
+
+      <p>
+        This site is under construction. Please check back in 2027. <br /> Thanks
+        for visiting!
+      </p>
+    </main>
+
+    <div class="construction-stripe construction-stripe--bottom"></div>
+  </body>
+</html>
