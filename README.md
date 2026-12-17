@@ -1,12 +1,7 @@
 <div align="center">
     <h1>Under Construction<h1 />
+    <img src="./cone.png" />
 </div>
-
-<img src="./cone.png" />
-
-## Run me locally?
-
-All commands are run from the root of the project, from a terminal:
 
 | Command       | Action                                      |
 | :------------ | :------------------------------------------ |
